@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Araç Galerisi</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+    font-size: 18px;
+}
+nav a:hover { color: #e74c3c; }
+.banner { width: 100%; height: 400px; overflow: hidden; }
+.banner img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.container { width: 80%; margin: 20px auto; background: white; padding: 20px; box-shadow:0 0 10px rgba(0,0,0,0.1); min-height: 150px; text-align: center; border-radius: 5px; }
+h1 { color: #2c3e50; }
+h2 { text-align: center; margin-top: 40px; }
+hr { margin: 10px auto 20px auto; width: 90%; }
+.car-container { display: flex; gap: 25px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+.car-card { width: 280px; background: white; border-radius: 10px; box-shadow:0 2px 8px rgba(0,0,0,0.15); padding: 15px; text-align: center; transition: box-shadow 0.3s; }
+.car-card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+.car-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+.car-card h3 { margin: 10px 0 6px 0; }
+.car-card p { margin: 3px 0; font-size: 0.9em; }
+.fiyat { font-weight: bold; color: #e74c3c; font-size:1.1em; margin-top:5px; margin-bottom:10px; }
+.btn { display:inline-block; margin-top:10px; padding:8px 15px; background:#005baa; color:white; border-radius:6px; text-decoration:none; cursor:pointer; font-size:0.9em; transition: background 0.3s; }
+.btn:hover { background:#003f7a; }
+footer { background-color:#222; color:white; text-align:center; padding:20px 0; margin-top:40px; font-size:0.9em; }
+
+/* Detay Paneli */
+.detail-panel {
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    width:400px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    padding:20px;
+    z-index:1000;
+}
+.detail-panel img { width:100%; height:200px; object-fit:cover; border-radius:8px; }
+.detail-panel h3 { margin-top:10px; }
+.detail-panel .close-btn {
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#e74c3c;
+    color:white;
+    border:none;
+    padding:5px 8px;
+    border-radius:4px;
+    cursor:pointer;
+}
+.detail-panel .contact-btn {
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 12px;
+    background:#005baa;
+    color:white;
+    border-radius:6px;
+    text-decoration:none;
+}
+.detail-overlay {
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:900;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#">Arabalar</a>
+        <a href="#">Hakkımızda</a>
+        <a href="http://127.0.0.1:5500/iletisim.html" target="_blank">İletişim</a>
+    </nav>
+</header>
+
+<div class="banner"><img src="banner2.jpg" alt="Galeri Banner"></div>
+
+<div class="container">
+    <h1>Hoşgeldiniz</h1>
+    <p>Türkiye'nin <b>Hatasız Ucuz Ve Bakımlı Araçları</b> için sayfamızı inceleyebilirsiniz.</p>
+    <p>Arabalarımızı Aşağı Kısımdan <b>İnceleyebilirsiniz.</b></p>
+</div>
+
+<h2>Arabalar</h2>
+<hr>
+
+<div class="car-container">
+
+    <!-- Önceden Eklenen 6 Araç -->
+    <div class="car-card" data-name="Golf R" data-price="1.350.000 TL" data-km="85.000 km" data-year="2021" data-img="golf.png">
+        <img src="golf.png" alt="Golf R">
+        <h3>Golf R</h3>
+        <p class="fiyat">Fiyat: 1.350.000 TL</p>
+        <p>Km: 85.000</p>
+        <p>Yıl: 2021</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="Renault Fluence" data-price="750.000 TL" data-km="167.015 km" data-year="2014" data-img="fluence.png">
+        <img src="fluence.png" alt="Renault Fluence">
+        <h3>Renault Fluence</h3>
+        <p class="fiyat">Fiyat: 750.000 TL</p>
+        <p>Km: 167.015</p>
+        <p>Yıl: 2014</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="Passat B8" data-price="1.550.000 TL" data-km="72.890 km" data-year="2020" data-img="passat.png">
+        <img src="passat.png" alt="Passat B8">
+        <h3>Passat B8</h3>
+        <p class="fiyat">Fiyat: 1.550.000 TL</p>
+        <p>Km: 72.890</p>
+        <p>Yıl: 2020</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="BMW 520" data-price="1.350.000 TL" data-km="110.000 km" data-year="2017" data-img="img/bmw520.jpg">
+        <img src="bmw.jpg" alt="BMW 520">
+        <h3>BMW 520</h3>
+        <p class="fiyat">Fiyat: 1.350.000 TL</p>
+        <p>Km: 110.000</p>
+        <p>Yıl: 2017</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="Audi A8" data-price="3.250.000 TL" data-km="90.000 km" data-year="2019" data-img="img/audia8.jpg">
+        <img src="x5_1232976188k1b.jpg" alt="Audi A8">
+        <h3>Audi A8</h3>
+        <p class="fiyat">Fiyat: 3.250.000 TL</p>
+        <p>Km: 90.000</p>
+        <p>Yıl: 2019</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="Fiat Fiorino" data-price="450.000 TL" data-km="140.000 km" data-year="2016" data-img="yenilenen-fiat-fiorino-1.jpg">
+        <img src="yenilenen-fiat-fiorino-1.jpg" alt="Fiat Fiorino">
+        <h3>Fiat Fiorino</h3>
+        <p class="fiyat">Fiyat: 450.000 TL</p>
+        <p>Km: 140.000</p>
+        <p>Yıl: 2016</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+
+    <!-- Yeni Eklenen 6 Araç -->
+    <div class="car-card" data-name="Mercedes C200" data-price="2.200.000 TL" data-km="80.000 km" data-year="2018" data-img="c200.jpg">
+        <img src="c200.jpg" alt="Mercedes C200">
+        <h3>Mercedes C200</h3>
+        <p class="fiyat">Fiyat: 2.200.000 TL</p>
+        <p>Km: 80.000</p>
+        <p>Yıl: 2018</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="Toyota Corolla" data-price="900.000 TL" data-km="95.000 km" data-year="2020" data-img="corolla-wt-25-scaled.jpg">
+        <img src="corolla-wt-25-scaled.jpg" alt="Toyota Corolla">
+        <h3>Toyota Corolla</h3>
+        <p class="fiyat">Fiyat: 900.000 TL</p>
+        <p>Km: 95.000</p>
+        <p>Yıl: 2020</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="Honda Civic" data-price="950.000 TL" data-km="88.000 km" data-year="2019" data-img="honda.jpg">
+        <img src="honda.jpg" alt="Honda Civic">
+        <h3>Honda Civic</h3>
+        <p class="fiyat">Fiyat: 950.000 TL</p>
+        <p>Km: 88.000</p>
+        <p>Yıl: 2019</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="Ford Focus" data-price="850.000 TL" data-km="100.000 km" data-year="2018" data-img="Ford Focus 1.6i Trend PowerShift 4 (Custom).JPG">
+        <img src="Ford Focus 1.6i Trend PowerShift 4 (Custom).JPG" alt="Ford Focus">
+        <h3>Ford Focus</h3>
+        <p class="fiyat">Fiyat: 850.000 TL</p>
+        <p>Km: 100.000</p>
+        <p>Yıl: 2018</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="Volkswagen Passat" data-price="2.400.000 TL" data-km="40.000 km" data-year="2021" data-img="Volvo-XC90-2504-.avif">
+        <img src="Volvo-XC90-2504-.avif" alt="Volkswagen Passat">
+        <h3>Volvo XC90</h3>
+        <p class="fiyat">Fiyat: 2.400.000 TL</p>
+        <p>Km: 40.000</p>
+        <p>Yıl: 2021</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+    <div class="car-card" data-name="Opel Astra" data-price="800.000 TL" data-km="120.000 km" data-year="2017" data-img="opel.jpg">
+        <img src="opel.jpg" alt="Opel Astra">
+        <h3>Opel Astra</h3>
+        <p class="fiyat">Fiyat: 800.000 TL</p>
+        <p>Km: 120.000</p>
+        <p>Yıl: 2017</p>
+        <button class="btn detail-btn">Detayları Gör</button>
+    </div>
+
+</div>
+
+<!-- Detay Paneli -->
+<div class="detail-overlay"></div>
+<div class="detail-panel">
+    <button class="close-btn">X</button>
+    <img src="" alt="Araç Resmi" id="detail-img">
+    <h3 id="detail-name"></h3>
+    <p class="fiyat" id="detail-price"></p>
+    <p id="detail-km"></p>
+    <p id="detail-year"></p>
+    <a href="http://127.0.0.1:5500/iletisim.html" target="_blank" class="contact-btn">İletişime Geç</a>
+</div>
+
+<footer>
+    <p>© 2025 - Tüm Haklar Saklıdır. Hakkımızı Çalana Haram Olsun.</p>
+    <p><u>Admin <b>Muhammed Cavlak</b></u></p>
+</footer>
+
+<script>
+const detailButtons = document.querySelectorAll('.detail-btn');
+const detailPanel = document.querySelector('.detail-panel');
+const overlay = document.querySelector('.detail-overlay');
+const closeBtn = document.querySelector('.close-btn');
+const detailImg = document.getElementById('detail-img');
+const detailName = document.getElementById('detail-name');
+const detailPrice = document.getElementById('detail-price');
+const detailKm = document.getElementById('detail-km');
+const detailYear = document.getElementById('detail-year');
+
+detailButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const card = btn.closest('.car-card');
+        detailImg.src = card.dataset.img;
+        detailName.textContent = card.dataset.name;
+        detailPrice.textContent = 'Fiyat: ' + card.dataset.price;
+        detailKm.textContent = 'Km: ' + card.dataset.km;
+        detailYear.textContent = 'Yıl: ' + card.dataset.year;
+        detailPanel.style.display = 'block';
+        overlay.style.display = 'block';
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    detailPanel.style.display = 'none';
+    overlay.style.display = 'none';
+});
+overlay.addEventListener('click', () => {
+    detailPanel.style.display = 'none';
+    overlay.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
